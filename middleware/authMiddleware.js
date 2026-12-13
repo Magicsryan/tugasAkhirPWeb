@@ -1,4 +1,3 @@
-// Sintia - cek token JWT
 const jwt = require('jsonwebtoken');
 
 const authMiddleware = (req, res, next) => {
@@ -10,7 +9,7 @@ const authMiddleware = (req, res, next) => {
 
   try {
     const token = header.split(' ')[1];
-    req.user = jwt.verify(token, process.env.JWT_SECRET); // isi: { id, role }
+    req.user = jwt.verify(token, process.env.JWT_SECRET); 
     next();
   } catch (error) {
     return res.status(401).json({ message: 'Token tidak valid atau kedaluwarsa' });
